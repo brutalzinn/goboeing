@@ -1,0 +1,52 @@
+syntax = "proto3";
+
+package goboeing.v1;
+
+option go_package = "github.com/brutalzinn/goboeing/gen/goboeing/v1;goboeingv1";
+
+// Synthesizer is the goboeing TTS plugin. A host (focus-helper) sends text
+// and receives a WAV clip spoken in the cloned reference voice.
+service Synthesizer {
+  // Synthesize renders text to a mono 16-bit WAV.
+  rpc Synthesize(SynthesizeRequest) returns (SynthesizeResponse);
+  // Health reports whether the voice model is loaded.
+  rpc Health(HealthRequest) returns (HealthResponse);
+}
+
+enum Effect {
+  EFFECT_UNSPECIFIED = 0; // clean voice
+  EFFECT_COCKPIT = 1;     // 300-3400 Hz band-pass + soft clip (cockpit speaker)
+}
+
+message SynthesizeRequest {
+  string text = 1;
+  float speed = 2;      // 0 = 1.0
+  Effect effect = 3;
+  float drive = 4;      // cockpit saturation 0..1; 0 = default
+  int32 repeat = 5;     // play count; 0 = 1
+  int32 gap_ms = 6;     // silence between repeats
+}
+
+message SynthesizeResponse {
+  bytes wav = 1;
+  int32 sample_rate = 2;
+  int32 duration_ms = 3;
+  int64 latency_ms = 4;
+  bool cached = 5;
+  string engine = 6;
+}
+
+message HealthRequest {}
+
+message HealthResponse {
+  enum State {
+    STATE_UNSPECIFIED = 0;
+    STATE_LOADING = 1;
+    STATE_READY = 2;
+    STATE_ERROR = 3;
+  }
+  State state = 1;
+  string engine = 2;
+  string message = 3;
+  int64 load_ms = 4;
+}

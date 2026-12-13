@@ -1,0 +1,35 @@
+{
+  "backend": "zipvoice",
+  "reference_wav": "boeing_ref.wav",
+  "reference_text": "Terrain, terrain, pull up. Too low, terrain. Bank angle, bank angle. Airspeed low. Five hundred. Minimums.",
+  "num_threads": 4,
+  "num_steps": 6,
+  "provider": "cpu",
+
+  "zipvoice": {
+    "dir": "zipvoice",
+    "encoder": "encoder.int8.onnx",
+    "decoder": "decoder.int8.onnx",
+    "tokens": "tokens.txt",
+    "lexicon": "lexicon.txt",
+    "data_dir": "espeak-ng-data",
+    "vocoder": "vocos_24khz.onnx"
+  },
+
+  "pocket": {
+    "dir": "pocket",
+    "lm_flow": "lm_flow.onnx",
+    "lm_main": "lm_main.onnx",
+    "encoder": "encoder.onnx",
+    "decoder": "decoder.onnx",
+    "text_conditioner": "text_conditioner.onnx",
+    "vocab_json": "vocab.json",
+    "token_scores_json": "token_scores.json"
+  },
+
+  "localai": {
+    "url": "http://127.0.0.1:8080/v1/audio/speech",
+    "model": "zipvoice",
+    "voice": "boeing_ref.wav"
+  }
+}

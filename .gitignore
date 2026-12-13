@@ -1,0 +1,8 @@
+build/bin/
+models/*/
+models/*.onnx
+models/*.wav
+lib/
+
+samples/
+bin/
